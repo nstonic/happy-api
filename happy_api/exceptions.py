@@ -1,0 +1,2 @@
+class ApiToolsError(Exception):
+    pass

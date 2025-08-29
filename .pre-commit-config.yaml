@@ -1,0 +1,25 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.2.0
+    hooks:
+      - id: check-added-large-files
+
+  - repo: local
+    hooks:
+      - id: linters-ruff
+        name: linters
+        entry: uvx ruff check ./happy_api
+        language: system
+        pass_filenames: no
+
+      - id: linters-mypy
+        name: linters
+        entry: uvx --with pydantic --python 3.12 mypy ./happy_api
+        language: system
+        pass_filenames: no
+
+      - id: test-api-tools
+        name: test-api-tools
+        entry: docker compose run -T --rm api-tools-dev pytest -vv .
+        language: system
+        pass_filenames: no

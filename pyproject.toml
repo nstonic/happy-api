@@ -1,0 +1,90 @@
+[project]
+name = "api-tools"
+version = "0.0.1"
+description = ""
+authors = [{ name = "Михаил Акопян", email = "ns-tonic@yandex.ru" }]
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.28.1",
+    "pydantic>=2.11.4",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.15.0",
+    "pep8-naming>=0.15.1",
+    "pytest>=8.3.5",
+    "ruff>=0.11.9",
+]
+
+[tool.mypy]
+ignore_missing_imports = true  # Workaround to avoid installation of all django project dependencies in a linter docker image
+disallow_untyped_defs = true  # Disallows defining functions without type annotations or with incomplete type annotations
+python_version = 3.12
+plugins = [
+    "pydantic.mypy",
+]
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint.mccabe]
+max-complexity = 7
+
+[tool.ruff.lint.pylint]
+max-args = 6 # Максимальное кол-во аргументов функции
+max-branches = 10 # Максимальное кол-во ветвей if/else
+max-statements = 50 # Максимальное кол-во операторов в функции
+
+[tool.ruff.lint]
+preview = true # Enables experimental rules like E225
+select = [
+    "A", # flake8-builtins (переопределение встроенных имен)
+    "B", # flake8-bugbear -- опасные паттерны (использование x == None вместо x is None, и т.д.)
+    "C", # flake8-comprehensions (ненужный list(), ненужный dict())
+    "E", # Ошибки из pycodestyle (PEP 8)
+    "F", # Логические ошибки и потенциальные баги (неиспользуемый импорт, обращение к необъявленной переменной, и т.д.)
+    "I", # isort (сортировка импортов)
+    "W", # Предупреждения из pycodestyle (пробелы в конце строки, пустые строки, и т.д.)
+    "UP", # pyupgrade -- модернизация кода (замена type(x) == int на isinstance(x, int), и т.д.)
+    "PL", # Pylint правила (сложность функции, глобальные переменные)
+    "RET", # проверка return-ов
+    "COM", # Запятые
+]
+fixable = [
+    "E",
+    "F401",
+    "I",
+    "W",
+    "COM",
+]
+unfixable = [
+    "A",
+    "B",
+    "C",
+    "PL",
+    "RET",
+    "UP",
+]
+ignore = [
+    "RET501", # запрет на `return None` -- конфликт с mypy
+    "RET504", # лишнее определение переменной перед return
+    "B904", # Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None`
+    "UP031", # Use format specifiers instead of percent format
+    "PLR6301", # Method could be a function, class method, or static method
+    "PLC0415", # `import` should be at the top-level of a file
+    "UP040", # Type alias uses `TypeAlias` annotation instead of the `type` keyword
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/__init__.py" = ["F401"]
+"**/test*.py" = ["PLR2004", "PLR0913", "PLR0915", "C901"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["state_machine", "states", "env_settings"]
+force-single-line = false
+relative-imports-order = "closest-to-furthest"
+combine-as-imports = true

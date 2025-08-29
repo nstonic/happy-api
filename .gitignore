@@ -1,0 +1,6 @@
+docker-compose.override.yml
+.idea/
+__pycache__
+venv/
+tmp*
+/.vscode

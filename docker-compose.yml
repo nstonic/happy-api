@@ -1,0 +1,24 @@
+version: '3'
+
+services:
+
+  api-tools:
+    build:
+      args:
+        - DEV=false
+    volumes:
+      - ./happy_api/:/opt/app/happy_api/
+      - ./pyproject.toml:/opt/pyproject.toml
+      - ./uv.lock:/opt/uv.lock
+
+  api-tools-dev:
+    build:
+      args:
+        - DEV=true
+    image: api-tools:max
+    volumes:
+      - ./happy_api/:/opt/app/happy_api/
+      - ./pyproject.toml:/opt/pyproject.toml
+      - ./uv.lock:/opt/uv.lock
+      - ./tests:/opt/app/tests
+
